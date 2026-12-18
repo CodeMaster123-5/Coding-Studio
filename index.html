@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Coding Studio PRO</title>
+
+ 
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+ 
+
+body {
+
+    background: #030603;
+
+    color: #00ff41;
+
+    font-family: "Courier New", monospace;
+
+    text-align: center;
+
+    margin: 0;
+
+    padding: 15px;
+
+}
+
+ 
+
+h1 {
+
+    font-family: Impact, sans-serif;
+
+    font-size: 55px;
+
+    color: lime;
+
+}
+
+ 
+
+h2, h3, p, label, button, input, textarea {
+
+    font-family: "Courier New", monospace;
+
+}
+
+ 
+
+h2 {
+
+    text-shadow: 0 0 10px lime;
+
+}
+
+ 
+
+.panel {
+
+    background: #080d08;
+
+    border: 1px solid #00ff41;
+
+    box-shadow: 0 0 12px #003b00;
+
+    border-radius: 8px;
+
+    padding: 18px;
+
+    margin: 20px auto;
+
+    max-width: 1000px;
+
+}
+
+ 
+
+textarea, input {
+
+    width: 100%;
+
+    background: #020702;
+
+    color: #00ff41;
+
+    border: 1px solid lime;
+
+    padding: 12px;
+
+    font-size: 15px;
+
+    outline: none;
+
+}
+
+ 
+
+textarea {
+
+    height: 300px;
+
+    resize: vertical;
+
+}
+
+ 
+
+input {
+
+    margin: 8px 0;
+
+}
+
+ 
+
+button {
+
+    background: #001a00;
+
+    color: #00ff41;
+
+    border: 1px solid lime;
+
+    padding: 12px 18px;
+
+    margin: 5px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+}
+
+ 
+
+button:hover {
+
+    background: lime;
+
+    color: black;
+
+    box-shadow: 0 0 15px lime;
+
+}
+
+ 
+
+iframe {
+
+    width: 100%;
+
+    height: 350px;
+
+    background: white;
+
+    border: 2px solid lime;
+
+}
+
+ 
+
+#chat {
+
+    height: 300px;
+
+    overflow-y: auto;
+
+    background: #020702;
+
+    border: 1px solid #006600;
+
+    padding: 12px;
+
+    text-align: left;
+
+}
+
+ 
+
+.message {
+
+    padding: 10px;
+
+    margin: 8px 0;
+
+    border-left: 3px solid lime;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+}
+
+ 
+
+.user {
+
+    color: white;
+
+    border-color: white;
+
+}
+
+ 
+
+.ai {
+
+    color: #00ff41;
+
+}
+
+ 
+
+.status {
+
+    color: lime;
+
+    font-size: 13px;
+
+}
+
+ 
+
+small {
+
+    color: #80ff80;
+
+}
+
+ 
+
+</style>
+
+</head>
+
+ 
+
+<body>
+
+ 
+
+<h1>CODING STUDIO</h1>
+
+<p>YOUR PERSONAL CODING PLAYGROUND</p>
+
+ 
+
+<div class="panel">
+
+    <h2>⌨️ CODE EDITOR</h2>
+
+    <p>Write your HTML, CSS and JavaScript below.</p>
+
+ 
+
+    <textarea id="code" spellcheck="false"><!DOCTYPE html>
+
+<html>
+
+<head>
+
+<style>
+
+body {
+
+    background: black;
+
+    color: lime;
+
+    text-align: center;
+
+    font-family: Arial;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+ 
+
+<h1>Hello Coder!</h1>
+
+<p>Welcome to Coding Studio!</p>
+
+<button onclick="alert('You did it!')">CLICK ME</button>
+
+ 
+
+</body>
+
+</html></textarea>
+
+ 
+
+    <br>
+
+    <button onclick="runCode()">▶ RUN CODE</button>
+
+    <button onclick="clearCode()">CLEAR</button>
+
+    <button onclick="downloadCode()">DOWNLOAD HTML</button>
+
+ 
+
+    <h2>🖥️ LIVE WEBSITE PREVIEW</h2>
+
+    <iframe id="preview" sandbox="allow-scripts"></iframe>
+
+</div>
+
+ 
+
+<div class="panel">
+
+    <h2>🤖 AI CODING TEACHER</h2>
+
+    <p>Your personal programming assistant.</p>
+
+ 
+
+    <div id="chat">
+
+        <div class="message ai">
+
+            🤖 AI TEACHER:
+
+ 
+
+            Hello! I'm your Coding Studio AI teacher.
+
+ 
+
+            I can help you with:
+
+            HTML, CSS, JavaScript, Python,
+
+            Java, C++, C#, PHP, SQL, React,
+
+            debugging, programming projects,
+
+            and much more!
+
+ 
+
+            What would you like to learn?
+
+        </div>
+
+    </div>
+
+ 
+
+    <input id="question"
+
+    placeholder="Ask me anything about coding..."
+
+    onkeydown="if(event.key==='Enter') askAI()">
+
+ 
+
+    <button id="askButton" onclick="askAI()">SEND QUESTION</button>
+
+    <button onclick="explainCode()">EXPLAIN MY CODE</button>
+
+    <button onclick="debugCode()">DEBUG MY CODE</button>
+
+ 
+
+    <p class="status" id="aiStatus">AI STATUS: READY</p>
+
+</div>
+
+ 
+
+<div class="panel">
+
+    <h2>🎓 LEARN TO CODE</h2>
+
+ 
+
+    <button onclick="lesson('HTML')">HTML LESSON</button>
+
+    <button onclick="lesson('CSS')">CSS LESSON</button>
+
+    <button onclick="lesson('JavaScript')">JAVASCRIPT LESSON</button>
+
+    <button onclick="lesson('Python')">PYTHON LESSON</button>
+
+ 
+
+    <div id="lessonArea">
+
+        <p>Choose a lesson to start learning!</p>
+
+    </div>
+
+</div>
+
+ 
+
+<div class="panel">
+
+    <h2>🎯 CODING CHALLENGES</h2>
+
+ 
+
+    <p id="challenge">
+
+        Challenge 1: Create an H1 heading that says
+
+        "I AM A CODER".
+
+    </p>
+
+ 
+
+    <button onclick="nextChallenge()">NEXT CHALLENGE</button>
+
+    <button onclick="askForHint()">ASK AI FOR A HINT</button>
+
+</div>
+
+ 
+
+<script>
+
+ 
+
+const codeBox = document.getElementById("code");
+
+ 
+
+function runCode() {
+
+    document.getElementById("preview").srcdoc =
+
+        codeBox.value;
+
+}
+
+ 
+
+function clearCode() {
+
+    if(confirm("Clear all your code?")) {
+
+        codeBox.value = "";
+
+        runCode();
+
+    }
+
+}
+
+ 
+
+function downloadCode() {
+
+    const file = new Blob(
+
+        [codeBox.value],
+
+        {type: "text/html"}
+
+    );
+
+ 
+
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(file);
+
+    link.download = "my-website.html";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+
+}
+
+ 
+
+// AI CHAT
+
+ 
+
+let conversation = [];
+
+ 
+
+function addMessage(text, type) {
+
+    const chat = document.getElementById("chat");
+
+    const message = document.createElement("div");
+
+ 
+
+    message.className = "message " + type;
+
+    message.textContent = text;
+
+ 
+
+    chat.appendChild(message);
+
+    chat.scrollTop = chat.scrollHeight;
+
+}
+
+ 
+
+async function askAI(customQuestion) {
+
+    const input = document.getElementById("question");
+
+    const question = customQuestion || input.value.trim();
+
+ 
+
+    if(!question) return;
+
+ 
+
+    addMessage("YOU: " + question, "user");
+
+ 
+
+    input.value = "";
+
+ 
+
+    conversation.push({
+
+        role: "user",
+
+        content: question
+
+    });
+
+ 
+
+    document.getElementById("aiStatus").textContent =
+
+        "AI STATUS: THINKING...";
+
+ 
+
+    document.getElementById("askButton").disabled = true;
+
+ 
+
+    try {
+
+        const response = await fetch("/api/teach", {
+
+            method: "POST",
+
+            headers: {
+
+                "Content-Type": "application/json"
+
+            },
+
+            body: JSON.stringify({
+
+                messages: conversation.slice(-20)
+
+            })
+
+        });
+
+ 
+
+        const data = await response.json();
+
+ 
+
+        if(!response.ok) {
+
+            throw new Error(data.error || "AI request failed.");
+
+        }
+
+ 
+
+        const answer = data.answer;
+
+ 
+
+        conversation.push({
+
+            role: "assistant",
+
+            content: answer
+
+        });
+
+ 
+
+        addMessage("AI TEACHER: " + answer, "ai");
+
+ 
+
+        document.getElementById("aiStatus").textContent =
+
+            "AI STATUS: ONLINE";
+
+ 
+
+    } catch(error) {
+
+        addMessage(
+
+            "ERROR: " + error.message +
+
+            "\nCheck that your AI server is running.",
+
+            "ai"
+
+        );
+
+ 
+
+        conversation.pop();
+
+ 
+
+        document.getElementById("aiStatus").textContent =
+
+            "AI STATUS: CONNECTION ERROR";
+
+ 
+
+    } finally {
+
+        document.getElementById("askButton").disabled = false;
+
+    }
+
+}
+
+ 
+
+function explainCode() {
+
+    askAI(
+
+        "Please explain my current code step by step. " +
+
+        "Here is my code:\n\n" + codeBox.value
+
+    );
+
+}
+
+ 
+
+function debugCode() {
+
+    askAI(
+
+        "Please debug my current code. Find errors, " +
+
+        "explain them and show me how to fix them:\n\n" +
+
+        codeBox.value
+
+    );
+
+}
+
+ 
+
+function askForHint() {
+
+    askAI(
+
+        "Give me a hint for this coding challenge without " +
+
+        "giving me the full answer: " +
+
+        document.getElementById("challenge").textContent
+
+    );
+
+}
+
+ 
+
+// LESSONS
+
+ 
+
+function lesson(topic) {
+
+    const lessons = {
+
+        HTML:
+
+        "HTML creates the structure of websites.\n\n" +
+
+        "Example:\n<h1>Hello!</h1>\n<p>My website</p>\n\n" +
+
+        "Try making a heading and paragraph in your editor!",
+
+ 
+
+        CSS:
+
+        "CSS makes websites look beautiful.\n\n" +
+
+        "Example:\nbody {\n background: black;\n color: lime;\n}\n\n" +
+
+        "Try changing your website colours!",
+
+ 
+
+        JavaScript:
+
+        "JavaScript makes websites interactive.\n\n" +
+
+        "Example:\nalert('Hello coder!');\n\n" +
+
+        "Try making a button that displays a message!",
+
+ 
+
+        Python:
+
+        "Python is a programming language.\n\n" +
+
+        "Example:\nprint('Hello World!')\n\n" +
+
+        "Python is useful for automation, AI, data and more!"
+
+    };
+
+ 
+
+    document.getElementById("lessonArea").innerHTML =
+
+        "<h3>" + topic + " LESSON</h3><p></p>";
+
+ 
+
+    document.getElementById("lessonArea")
+
+        .querySelector("p").textContent = lessons[topic];
+
+ 
+
+    askAI(
+
+        "Teach me " + topic +
+
+        " like a beginner. Give me a lesson, examples " +
+
+        "and a small practice exercise."
+
+    );
+
+}
+
+ 
+
+// CHALLENGES
+
+ 
+
+const challenges = [
+
+    'Challenge 1: Create an H1 heading saying "I AM A CODER".',
+
+    'Challenge 2: Create a paragraph saying "Coding is awesome!".',
+
+    'Challenge 3: Create a button that says "CLICK ME!".',
+
+    'Challenge 4: Make your webpage background blue using CSS.',
+
+    'Challenge 5: Create a JavaScript button that shows an alert.',
+
+    'Challenge 6: Add an image to your website.',
+
+    'Challenge 7: Create a simple navigation menu.'
+
+];
+
+ 
+
+let currentChallenge = 0;
+
+ 
+
+function nextChallenge() {
+
+    currentChallenge =
+
+        (currentChallenge + 1) % challenges.length;
+
+ 
+
+    document.getElementById("challenge").textContent =
+
+        challenges[currentChallenge];
+
+}
+
+ 
+
+runCode();
+
+ 
+
+</script>
+
+ 
+
+</body>
+
+</html>
